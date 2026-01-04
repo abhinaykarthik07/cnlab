@@ -1,0 +1,29 @@
+import java.io.*;
+import java.net.*;
+
+public class Main {
+    public static void DownloadWebPage(String webpage) {
+        try {
+            URL url = new URL(webpage);
+            BufferedReader readr = new BufferedReader(new InputStreamReader(url.openStream()));
+            BufferedWriter writer = new BufferedWriter(new FileWriter("Data.html"));
+            String line;
+            while ((line = readr.readLine()) != null) {
+                writer.write(line);
+            }
+            readr.close();
+            writer.close();
+            System.out.println("\nAbhinaba Nath - 231061101170\n");
+            System.out.println("Successfully Downloaded.");
+        } catch (MalformedURLException mue) {
+            System.out.println("Malformed URL Exception raised");
+        } catch (IOException ie) {
+            System.out.println("IOException raised");
+        }
+    }
+
+    public static void main(String args[]) throws IOException {
+        String url = "https://www.youtube.com";
+        DownloadWebPage(url);
+    }
+}
